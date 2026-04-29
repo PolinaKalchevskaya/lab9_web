@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Тренажерный зал</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1> Редактирование оборудования</h1>
+        
+        <form id="editForm" data-id="<%= item.id %>">
+            <div class="form-group">
+                <label for="name">Название:</label>
+                <input type="text" id="name" name="name" value="<%= item.name %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="description">Описание:</label>
+                <textarea id="description" name="description" rows="5" required><%= item.description %></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-success"> Сохранить</button>
+            <a href="/" class="btn btn-secondary"> Отмена</a>
+        </form>
+    </div>
+
+    <script>
+        (function() {
+            const form = document.getElementById('editForm');
+            
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const id = form.dataset.id;
+                const data = {
+                    name: document.getElementById('name').value,
+                    description: document.getElementById('description').value
+                };
+                
+                try {
+                    const response = await fetch(`/api/items/${id}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data)
+                    });
+                    
+                    if (response.ok) {
+                        window.location.href = '/';
+                    } else {
+                        alert('Ошибка при сохранении');
+                    }
+                } catch (error) {
+                    alert('Ошибка сети');
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

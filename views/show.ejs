@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Просмотр оборудования | Тренажерный зал</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1> Просмотр оборудования</h1>
+        
+        <div class="field" style="margin-bottom: 1.5rem;">
+            <div class="label" style="font-weight: bold; color: #2c3e50; margin-bottom: 0.5rem;">ID:</div>
+            <div class="value" style="padding: 0.8rem; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #e67e22;"><%= item.id %></div>
+        </div>
+        
+        <div class="field" style="margin-bottom: 1.5rem;">
+            <div class="label" style="font-weight: bold; color: #2c3e50; margin-bottom: 0.5rem;">Название:</div>
+            <div class="value" style="padding: 0.8rem; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #e67e22;"><%= item.name %></div>
+        </div>
+        
+        <div class="field" style="margin-bottom: 1.5rem;">
+            <div class="label" style="font-weight: bold; color: #2c3e50; margin-bottom: 0.5rem;">Описание:</div>
+            <div class="value" style="padding: 0.8rem; background: #f8f9fa; border-radius: 4px; border-left: 3px solid #e67e22;"><%= item.description %></div>
+        </div>
+        
+        <a href="/" class="btn" style="display: inline-block; padding: 0.6rem 1.2rem; background: #3498db; color: white; text-decoration: none; border-radius: 4px;">← Назад к списку</a>
+    </div>
+</body>
+</html>

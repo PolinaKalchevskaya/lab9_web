@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | Тренажерный зал</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div style="margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #ddd;">
+            <a href="/" style="font-weight: bold; text-decoration: none; color: #3498db; margin-right: 15px;"> Главная</a>
+            <a href="/chat" style="text-decoration: none; color: #3498db;"> Чат</a>
+        </div>
+        
+        <h1> Управление оборудованием тренажерного зала</h1>
+        
+        <div class="actions">
+            <a href="/items/new" class="btn btn-success"> Добавить оборудование</a>
+        </div>
+
+        <div class="search-container" style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 5px;">
+            <form method="GET" action="/" style="display: flex; gap: 10px; align-items: flex-end;">
+                <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                    <label for="search">Поиск по названию:</label>
+                    <input type="text" id="search" name="search" value="<%= search %>" 
+                           placeholder="Введите название..." style="width: 100%; padding: 8px;">
+                </div>
+                <input type="hidden" name="sort" value="<%= sort %>">
+                <input type="hidden" name="order" value="<%= order %>">
+                <button type="submit" class="btn btn-info" style="height: 42px;"> Найти</button>
+                <% if (search) { %>
+                    <a href="/?sort=<%= sort %>&order=<%= order %>" style="margin-left: 10px; text-decoration: none; color: #c0392b;"> Очистить</a>
+                <% } %>
+            </form>
+        </div>
+
+        <div style="margin: 20px 0; display: flex; gap: 10px; align-items: center;">
+            <strong>Сортировать по:</strong>
+            <a href="?sort=id&order=<%= sort === 'id' && order === 'asc' ? 'desc' : 'asc' %><%= search ? '&search=' + search : '' %>" 
+               style="text-decoration: none; padding: 5px 10px; border-radius: 3px;<%= sort === 'id' ? 'background: #3498db; color: white;' : 'color: #3498db;' %>">
+                ID <%= sort === 'id' ? (order === 'asc' ? '↑' : '↓') : '' %>
+            </a>
+            <a href="?sort=name&order=<%= sort === 'name' && order === 'asc' ? 'desc' : 'asc' %><%= search ? '&search=' + search : '' %>" 
+               style="text-decoration: none; padding: 5px 10px; border-radius: 3px;<%= sort === 'name' ? 'background: #3498db; color: white;' : 'color: #3498db;' %>">
+                Название <%= sort === 'name' ? (order === 'asc' ? '↑' : '↓') : '' %>
+            </a>
+        </div>
+
+        <div class="equipment-list">
+            <h2>Список оборудования</h2>
+            <% if (items.length === 0) { %>
+                <p>Нет добавленного оборудования</p>
+                <% if (search) { %>
+                    <p>По запросу "<%= search %>" ничего не найдено.</p>
+                <% } %>
+            <% } else { %>
+                <p style="text-align: center; margin: 10px 0; color: #7f8c8d;">
+                    Показано <%= items.length %> из <%= totalItems %> записей
+                </p>
+                
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Название</th><th>Действия</th></tr>
+                    </thead>
+                    <tbody>
+                        <% items.forEach(item => { %>
+                            <tr>
+                                <td><%= item.id %></td>
+                                <td><strong><%= item.name %></strong></td>
+                                <td class="actions-cell">
+                                    <a href="/items/<%= item.id %>" class="btn btn-info"> Просмотр</a>
+                                    <a href="/items/<%= item.id %>/edit" class="btn btn-warning"> Редактировать</a>
+                                    <button class="btn btn-danger delete-btn" data-id="<%= item.id %>"> Удалить</button>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+                
+                <% if (totalPages > 1) { %>
+                    <div style="margin-top: 30px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                        <% if (currentPage > 1) { %>
+                            <a href="?page=<%= currentPage - 1 %><%= search ? '&search=' + search : '' %><%= '&sort=' + sort + '&order=' + order %>" 
+                               style="padding: 8px 16px; text-decoration: none; border: 1px solid #ddd; border-radius: 4px; color: #3498db;">&laquo; Предыдущая</a>
+                        <% } else { %>
+                            <span style="padding: 8px 16px; border: 1px solid #ddd; border-radius: 4px; color: #999;">&laquo; Предыдущая</span>
+                        <% } %>
+                        
+                        <% for (let i = 1; i <= totalPages; i++) { %>
+                            <% if (i === currentPage) { %>
+                                <span style="padding: 8px 16px; background: #e67e22; color: white; border-radius: 4px;"><%= i %></span>
+                            <% } else { %>
+                                <a href="?page=<%= i %><%= search ? '&search=' + search : '' %><%= '&sort=' + sort + '&order=' + order %>" 
+                                   style="padding: 8px 16px; text-decoration: none; border: 1px solid #ddd; border-radius: 4px; color: #3498db;"><%= i %></a>
+                            <% } %>
+                        <% } %>
+                        
+                        <% if (currentPage < totalPages) { %>
+                            <a href="?page=<%= currentPage + 1 %><%= search ? '&search=' + search : '' %><%= '&sort=' + sort + '&order=' + order %>" 
+                               style="padding: 8px 16px; text-decoration: none; border: 1px solid #ddd; border-radius: 4px; color: #3498db;">Следующая &raquo;</a>
+                        <% } else { %>
+                            <span style="padding: 8px 16px; border: 1px solid #ddd; border-radius: 4px; color: #999;">Следующая &raquo;</span>
+                        <% } %>
+                    </div>
+                <% } %>
+            <% } %>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = btn.dataset.id;
+                if (confirm('Вы уверены, что хотите удалить это оборудование?')) {
+                    try {
+                        const response = await fetch(`/api/items/${id}`, { method: 'DELETE' });
+                        if (response.ok) {
+                            window.location.reload();
+                        } else {
+                            alert('Ошибка при удалении');
+                        }
+                    } catch (error) {
+                        alert('Ошибка сети');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
